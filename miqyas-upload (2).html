@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقياس — حاسبة كتلة الجسم والسعرات والماء اليومي | Eng Amer Karim · AK125</title>
+<meta name="description" content="حاسبة BMI ومدى الوزن الصحي، ومعدل الأيض الأساسي BMR، واحتياج السعرات اليومي TDEE حسب النشاط، والماء اليومي التقريبي، مع شرح كل معادلة بالأرقام.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarimhm","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
+</script>
+<style>
+  :root{
+    --bg:#0a0d10; --bg2:#0f1418; --card:#121a20; --card2:#1a242b;
+    --line:rgba(110,220,235,.18); --line2:rgba(255,255,255,.08);
+    --cyan:#6edceb; --cyan2:#b6f2fa; --rose:#ff8fa3; --amber:#ffc46b; --violet:#b39bff;
+    --txt:#eef5f7; --dim:#9fb0b8; --r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1000px 520px at 82% -10%, rgba(110,220,235,.14), transparent 62%),
+      radial-gradient(900px 480px at 8% 6%, rgba(179,155,255,.10), transparent 60%),
+      var(--bg);
+    color:var(--txt);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--cyan2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  header.site{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:linear-gradient(180deg,rgba(10,13,16,.95),rgba(10,13,16,.72));border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .ak{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--cyan),#2f8f9c);color:#04131a;font-weight:900;font-size:14px;
+    box-shadow:0 6px 18px rgba(110,220,235,.22)}
+  .brand .nm{font-size:15px;font-weight:700}
+  .brand .id{font-size:12px;color:var(--cyan2);font-weight:600;opacity:.9}
+  nav.main{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+  nav.main a{color:var(--dim);font-size:14px;padding:8px 12px;border-radius:11px;border:1px solid transparent}
+  nav.main a:hover{color:var(--txt);background:rgba(255,255,255,.05);text-decoration:none}
+  .snd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);font-family:inherit;
+    background:rgba(255,255,255,.04);border:1px solid var(--line2);padding:7px 12px;border-radius:12px;cursor:pointer}
+  .snd[aria-pressed="true"]{color:var(--cyan);border-color:rgba(110,220,235,.45);background:rgba(110,220,235,.10)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#66757c}
+  .snd[aria-pressed="true"] .dot{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+
+  .hero{border-bottom:1px solid var(--line)}
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:44px 0 40px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--cyan2);
+    border:1px solid var(--line);background:rgba(110,220,235,.07);padding:5px 12px;border-radius:999px}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.25;margin:14px 0 10px;letter-spacing:-.5px}
+  h1 span{color:var(--amber)}
+  .lead{color:var(--dim);font-size:16.5px;max-width:52ch;margin:0 0 18px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:14px;padding:9px 14px;min-width:110px}
+  .stat b{display:block;font-size:19px;color:var(--cyan2);font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--dim)}
+
+  .scene{position:relative;height:330px;border-radius:26px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%, #16242a, #070b0d 72%);border:1px solid var(--line2);
+    display:flex;flex-direction:column;justify-content:center;gap:18px;padding:26px}
+  .gauge-title{font-size:13px;color:var(--dim);display:flex;justify-content:space-between}
+  .gauge-title b{color:var(--cyan2);font-size:20px;font-variant-numeric:tabular-nums}
+  .gauge{position:relative;height:26px;border-radius:99px;overflow:hidden;display:flex;border:1px solid var(--line2);direction:ltr}
+  .zone{height:100%}
+  .z1{width:14%;background:linear-gradient(90deg,#3d7ea6,#4f9bc7)}
+  .z2{width:26%;background:linear-gradient(90deg,#3f9e6a,#57c78a)}
+  .z3{width:20%;background:linear-gradient(90deg,#c99642,#e8b45f)}
+  .z4{width:40%;background:linear-gradient(90deg,#c05a6c,#e8738a)}
+  .needle{position:absolute;top:-6px;width:4px;height:38px;border-radius:3px;background:#fff;
+    box-shadow:0 0 12px rgba(255,255,255,.8);transition:left .5s cubic-bezier(.2,.8,.2,1)}
+  .zlabels{display:flex;font-size:10.5px;color:#7f9099;margin-top:-8px;direction:ltr}
+  .zlabels span:nth-child(1){width:14%}
+  .zlabels span:nth-child(2){width:26%}
+  .zlabels span:nth-child(3){width:20%}
+  .zlabels span:nth-child(4){width:40%}
+  .zlabels span{display:inline-block;text-align:center}
+  .scene-cap{font-size:12.5px;color:#cfe0e6;background:rgba(5,10,12,.55);border:1px solid var(--line2);
+    padding:7px 11px;border-radius:10px;align-self:flex-start}
+
+  section{padding:46px 0;border-bottom:1px solid var(--line2);scroll-margin-top:78px}
+  .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+  h2{font-size:clamp(22px,3.2vw,30px);margin:0;letter-spacing:-.3px}
+  .sec-h p{margin:0;color:var(--dim);font-size:14px;max-width:48ch}
+  .tnum{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+
+  .panel{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:20px}
+  .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:13px;color:var(--dim)}
+  input[type=number],select{font-family:inherit;font-size:15px;color:var(--txt);background:var(--card2);
+    border:1px solid var(--line2);border-radius:12px;padding:11px 12px;width:100%;direction:ltr;text-align:left}
+  select{direction:rtl;text-align:right}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button.act{font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;padding:12px 18px;border-radius:13px;
+    border:1px solid var(--line);background:linear-gradient(160deg,rgba(110,220,235,.22),rgba(110,220,235,.06));color:var(--cyan2)}
+  button.act:hover{border-color:var(--cyan);color:#fff}
+  button.act.ghost{background:rgba(255,255,255,.03);color:var(--txt);border-color:var(--line2)}
+  .hint{font-size:12.5px;color:var(--dim);margin:12px 0 0}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+  .kv{background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:11px 13px}
+  .kv span{display:block;font-size:11.5px;color:var(--dim)}
+  .kv b{font-size:18px;color:var(--cyan2);font-variant-numeric:tabular-nums}
+  .kv.hi{border-color:rgba(255,196,107,.45);background:rgba(255,196,107,.10)}
+  .kv.hi b{color:var(--amber);font-size:22px}
+
+  .steps{display:grid;gap:10px;margin-top:8px}
+  .stp{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;
+    background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:12px 14px}
+  .stp .n{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:800;
+    background:rgba(110,220,235,.16);color:var(--cyan2);border:1px solid var(--line)}
+  .stp .tx{font-size:14.5px}
+  .stp .tx b{color:var(--amber)}
+  .eq{display:block;margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--dim);
+    direction:ltr;text-align:left;background:rgba(0,0,0,.28);border-radius:9px;padding:7px 9px;overflow-x:auto;white-space:nowrap}
+
+  .about{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+  .about p{color:var(--dim);margin:0 0 10px}
+  .note{background:rgba(255,143,163,.08);border:1px solid rgba(255,143,163,.3);border-radius:16px;padding:16px}
+  .note b{color:var(--rose)}
+  .note p{margin:6px 0 0;font-size:14px}
+  .note.c{background:rgba(110,220,235,.08);border-color:rgba(110,220,235,.28)}
+  .note.c b{color:var(--cyan2)}
+
+  footer.site{padding:26px 0 34px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:13.5px}
+  .foot .who{display:flex;align-items:center;gap:10px;color:var(--txt);font-weight:600}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;padding:30px 0 26px}
+    .scene{height:280px;order:-1}
+    .fields{grid-template-columns:1fr 1fr}
+    .about{grid-template-columns:1fr}
+    nav.main{display:none}
+    .bar{height:58px}
+  }
+  @media (max-width:560px){
+    .fields{grid-template-columns:1fr}
+    section{padding:34px 0}
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand">
+      <div class="ak">AK</div>
+      <div>
+        <div class="nm">Eng Amer Karim</div>
+        <div class="id">AK125</div>
+      </div>
+    </div>
+    <nav class="main">
+      <a href="#calc">الحاسبة</a>
+      <a href="#results">النتايج</a>
+      <a href="#how">المعادلات</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button"><span class="dot"></span><span id="sndTxt">صوت: مقفول</span></button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker">● BMI · BMR · سعرات · ماء</span>
+      <h1>مقياس<span>.</span> اعرف أرقامك<br>واحتياجك اليومي</h1>
+      <p class="lead">اكتب طولك ووزنك وسنك ونشاطك، والصفحة تحسب مؤشر كتلة الجسم وتصنيفه ومدى الوزن الصحي لطولك، ومعدل الأيض الأساسي، واحتياج السعرات اليومي، والماء اليومي التقريبي — وكل رقم معاه معادلته بالأرقام.</p>
+      <div class="stats">
+        <div class="stat"><b id="stBmi">22.86</b><span>مؤشر الكتلة</span></div>
+        <div class="stat"><b id="stTdee">2602</b><span>سعرة/يوم</span></div>
+        <div class="stat"><b id="stWater">2.45</b><span>لتر ماء</span></div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="gauge-title"><span>مؤشر كتلة الجسم</span><b id="gBmi">22.86</b></div>
+      <div class="gauge" id="gauge">
+        <div class="zone z1"></div>
+        <div class="zone z2"></div>
+        <div class="zone z3"></div>
+        <div class="zone z4"></div>
+        <div class="needle" id="needle" style="left:40%"></div>
+      </div>
+      <div class="zlabels"><span>نقص</span><span>طبيعي</span><span>زيادة</span><span>سمنة</span></div>
+      <div class="scene-cap" id="cap">BMI 22.86 — داخل المدى الطبيعي</div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>بياناتك</h2>
+      <p>كل الحساب بيتحدث أوتوماتيك مع أي تغيير.</p>
+    </div>
+    <div class="panel">
+      <div class="fields">
+        <div class="field">
+          <label for="height">الطول (سم)</label>
+          <input id="height" type="number" min="100" max="230" step="1" value="175">
+        </div>
+        <div class="field">
+          <label for="weight">الوزن (كجم)</label>
+          <input id="weight" type="number" min="25" max="250" step="0.5" value="70">
+        </div>
+        <div class="field">
+          <label for="age">السن (سنة)</label>
+          <input id="age" type="number" min="10" max="100" step="1" value="24">
+        </div>
+        <div class="field">
+          <label for="sex">النوع</label>
+          <select id="sex">
+            <option value="m" selected>رجل</option>
+            <option value="f">ست</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="act">مستوى النشاط</label>
+          <select id="act">
+            <option value="1.2">قاعدي (شغل مكتبي بدون رياضة)</option>
+            <option value="1.375">خفيف (رياضة 1–3 أيام)</option>
+            <option value="1.55" selected>متوسط (رياضة 3–5 أيام)</option>
+            <option value="1.725">عالي (رياضة 6–7 أيام)</option>
+            <option value="1.9">رياضي (تدريب يومي شاق)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="goal">الهدف (للعرض بس)</label>
+          <select id="goal">
+            <option value="keep" selected>أحافظ على وزني</option>
+            <option value="cut">أخفّض (~−400 سعرة)</option>
+            <option value="bulk">أزوّد (~+300 سعرة)</option>
+          </select>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="act" id="goBtn" type="button">احسب</button>
+        <button class="act ghost" id="resetBtn" type="button">رجّع القيم الافتراضية</button>
+      </div>
+      <p class="hint" id="hint">الصفحة أداة حسابية مش نصيحة طبية، ومش بديل عن استشارة دكتور أو أخصائي تغذية.</p>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>النتايج</h2>
+      <p>كل رقم محسوب من بياناتك في اللحظة دي.</p>
+    </div>
+    <div class="cards">
+      <div class="kv hi"><span>مؤشر كتلة الجسم BMI</span><b id="kBmi">—</b></div>
+      <div class="kv"><span>التصنيف</span><b id="kClass">—</b></div>
+      <div class="kv"><span>مدى الوزن الصحي</span><b id="kRange">—</b></div>
+      <div class="kv"><span>الفرق عن المدى</span><b id="kDiff">—</b></div>
+      <div class="kv"><span>معدل الأيض BMR</span><b id="kBmr">—</b></div>
+      <div class="kv hi"><span>احتياج السعرات TDEE</span><b id="kTdee">—</b></div>
+      <div class="kv"><span>هدفك</span><b id="kGoal">—</b></div>
+      <div class="kv"><span>الماء اليومي</span><b id="kWater">—</b></div>
+      <div class="kv"><span>كتلة الجسم المثالية (BMI 22)</span><b id="kIdeal">—</b></div>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>تنبيه مهم</b>
+      <p>مؤشر كتلة الجسم مقياس تقريبي: مش بيفرّق بين العضل والدهون، وبيقل دقته مع الرياضيين والأطفال وكبار السن والحوامل. الأرقام هنا للحساب والمعرفة، وأي قرار صحي يخصك يرجع لدكتور.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>المعادلات بالأرقام</h2>
+      <p>نفس النتايج اللي فوق، مكتوبة بالمعادلة عشان تتحقق منها.</p>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-h"><h2>عن المشروع</h2><p>إيه اللي بتستخدمه الصفحة، وإيه اللي مش بتعمله.</p></div>
+    <div class="about">
+      <div>
+        <p>مؤشر كتلة الجسم = الوزن (كجم) ÷ مربع الطول (بالمتر). المدى الصحي المعتاد بين 18.5 و24.9. معدل الأيض الأساسي محسوب بمعادلة Mifflin-St Jeor: 10×الوزن + 6.25×الطول − 5×السن + 5 للرجال أو −161 للستات. واحتياج السعرات = معدل الأيض × معامل النشاط (من 1.2 لـ1.9). والماء اليومي تقديري بمعدل 35 مل لكل كيلوجرام.</p>
+        <p>كل الأرقام بتتحسب في المتصفح من المدخلات اللي كتبتها، مفيش أي بيانات بتتبعت لأي سيرفر ولا بتتخزن.</p>
+      </div>
+      <div>
+        <div class="note c">
+          <b>إيه اللي تقدر تعمله هنا</b>
+          <p>1. تشوف مؤشر الكتلة وتصنيفه على مقياس ملوّن.<br>
+          2. تعرف مدى الوزن الصحي لطولك والفرق عنه.<br>
+          3. تحسب معدل الأيض الأساسي.<br>
+          4. تحسب احتياجك اليومي حسب نشاطك وهدفك.<br>
+          5. تشوف تقدير الماء اليومي.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div class="who"><div class="ak" style="width:30px;height:30px;border-radius:9px;font-size:11px">AK</div><span>Eng Amer Karim · AK125</span></div>
+    <div>مقياس — حاسبة كتلة الجسم والسعرات · <span id="yr">2026</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = {sound:false};
+
+  function nv(id){
+    var v = parseFloat($(id).value);
+    return (isNaN(v) || v <= 0) ? 0 : v;
+  }
+  function r1(x){ return Math.round(x * 10) / 10; }
+  function r0(x){ return Math.round(x); }
+  function r2(x){ return Math.round(x * 100) / 100; }
+
+  function classify(b){
+    if(b < 18.5) return {name:"نقص في الوزن", color:"#6ec1e4"};
+    if(b < 25) return {name:"وزن طبيعي", color:"#57c78a"};
+    if(b < 30) return {name:"زيادة في الوزن", color:"#e8b45f"};
+    return {name:"سمنة", color:"#e8738a"};
+  }
+
+  function compute(){
+    var h = nv("height"), w = nv("weight"), a = nv("age");
+    var male = $("sex").value === "m";
+    var act = parseFloat($("act").value);
+    var goal = $("goal").value;
+    var m = h / 100;
+    var bmi = (m > 0 && w > 0) ? w / (m * m) : 0;
+    var bmr = (h > 0 && w > 0 && a > 0) ? 10 * w + 6.25 * h - 5 * a + (male ? 5 : -161) : 0;
+    var tdee = bmr * act;
+    var lo = 18.5 * m * m, hi = 24.9 * m * m;
+    var ideal = 22 * m * m;
+    var water = w * 0.035;
+    var goalCal = tdee + (goal === "cut" ? -400 : (goal === "bulk" ? 300 : 0));
+    return {h:h, w:w, a:a, male:male, act:act, goal:goal, m:m, bmi:bmi, bmr:bmr, tdee:tdee,
+      lo:lo, hi:hi, ideal:ideal, water:water, goalCal:goalCal};
+  }
+
+  function render(){
+    var d = compute();
+    var cls = classify(d.bmi);
+    var ok = d.bmi > 0;
+
+    $("stBmi").textContent = ok ? r2(d.bmi) : "—";
+    $("stTdee").textContent = ok ? r0(d.tdee) : "—";
+    $("stWater").textContent = ok ? r2(d.water) : "—";
+
+    $("gBmi").textContent = ok ? r2(d.bmi) : "—";
+    $("kBmi").textContent = ok ? r2(d.bmi) : "—";
+    $("kClass").textContent = ok ? cls.name : "—";
+    $("kClass").style.color = cls.color;
+    $("kRange").textContent = ok ? (r1(d.lo) + " – " + r1(d.hi) + " كجم") : "—";
+    var diff;
+    if(d.w < d.lo) diff = "ناقص " + r1(d.lo - d.w) + " كجم للحد الأدنى";
+    else if(d.w > d.hi) diff = "زيادة " + r1(d.w - d.hi) + " كجم عن الحد الأعلى";
+    else diff = "داخل المدى ✓";
+    $("kDiff").textContent = ok ? diff : "—";
+    $("kBmr").textContent = ok ? r0(d.bmr) + " سعرة" : "—";
+    $("kTdee").textContent = ok ? r0(d.tdee) + " سعرة" : "—";
+    $("kGoal").textContent = ok ? (r0(d.goalCal) + " سعرة/يوم") : "—";
+    $("kWater").textContent = ok ? (r2(d.water) + " لتر (" + r0(d.water * 1000) + " مل)") : "—";
+    $("kIdeal").textContent = ok ? (r1(d.ideal) + " كجم") : "—";
+
+    // gauge: BMI 15..40 mapped to 0..100%
+    var pos = Math.max(0, Math.min(100, ((d.bmi - 15) / 25) * 100));
+    $("needle").style.left = (ok ? pos : 0) + "%";
+    $("cap").textContent = ok
+      ? ("BMI " + r2(d.bmi) + " — " + cls.name + (d.w >= d.lo && d.w <= d.hi ? " (داخل المدى)" : ""))
+      : "اكتب بياناتك";
+
+    var male = d.male;
+    var steps = [
+      {t:"مؤشر كتلة الجسم", b:"الوزن ÷ مربع الطول بالمتر = " + r2(d.bmi), e:"BMI = " + d.w + " / (" + r2(d.m) + ")^2 = " + r2(d.bmi)},
+      {t:"التصنيف", b:cls.name + " — المدى الطبيعي من 18.5 لـ24.9", e:"18.5 <= BMI < 25 → normal"},
+      {t:"مدى الوزن الصحي", b:"من " + r1(d.lo) + " لـ" + r1(d.hi) + " كجم لطول " + d.h + " سم", e:"w_lo = 18.5 * " + r2(d.m) + "^2 = " + r1(d.lo) + " ; w_hi = 24.9 * " + r2(d.m) + "^2 = " + r1(d.hi)},
+      {t:"معدل الأيض الأساسي (Mifflin-St Jeor)", b:r0(d.bmr) + " سعرة/يوم", e:"BMR = 10*" + d.w + " + 6.25*" + d.h + " - 5*" + d.a + " " + (male ? "+ 5" : "- 161") + " = " + r0(d.bmr)},
+      {t:"احتياج السعرات اليومي", b:r0(d.tdee) + " سعرة/يوم بمعامل نشاط " + d.act, e:"TDEE = " + r0(d.bmr) + " * " + d.act + " = " + r0(d.tdee)},
+      {t:"هدفك", b:r0(d.goalCal) + " سعرة/يوم", e:"goal = " + r0(d.tdee) + (d.goal === "cut" ? " - 400" : (d.goal === "bulk" ? " + 300" : " + 0")) + " = " + r0(d.goalCal)},
+      {t:"الماء اليومي التقريبي", b:r2(d.water) + " لتر (" + r0(d.water * 1000) + " مل)", e:"water = 35 ml * " + d.w + " kg = " + r0(d.water * 1000) + " ml"}
+    ];
+    var box = $("steps");
+    box.innerHTML = "";
+    steps.forEach(function(s, i){
+      var el = document.createElement("div");
+      el.className = "stp";
+      el.innerHTML = '<div class="n">' + (i + 1) + '</div><div class="tx"><b>' + s.t + '</b> — ' + s.b + '<span class="eq">' + s.e + '</span></div>';
+      box.appendChild(el);
+    });
+  }
+
+  // ---------- sound ----------
+  var ac = null;
+  function tick(){
+    if(!state.sound) return;
+    try{
+      if(!ac){ var AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); }
+      if(ac.state === "suspended"){ ac.resume(); }
+      var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(600, t);
+      o.frequency.exponentialRampToValueAtTime(900, t + 0.09);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.17);
+    }catch(e){}
+  }
+  function setSound(on){
+    state.sound = on;
+    $("sndBtn").setAttribute("aria-pressed", on ? "true" : "false");
+    $("sndTxt").textContent = on ? "صوت: مفتوح" : "صوت: مقفول";
+    if(on) tick();
+  }
+
+  // ---------- wiring ----------
+  ["height","weight","age"].forEach(function(id){ $(id).addEventListener("input", render); });
+  ["sex","act","goal"].forEach(function(id){ $(id).addEventListener("change", function(){ render(); tick(); }); });
+  $("goBtn").addEventListener("click", function(){ render(); tick(); });
+  $("resetBtn").addEventListener("click", function(){
+    $("height").value = 175; $("weight").value = 70; $("age").value = 24;
+    $("sex").value = "m"; $("act").value = "1.55"; $("goal").value = "keep";
+    render(); tick();
+  });
+  $("sndBtn").addEventListener("click", function(){ setSound(!state.sound); });
+  $("yr").textContent = new Date().getFullYear();
+  render();
+
+  // verification hook
+  window.__miqyas = {
+    set: function(v){
+      v = v || {};
+      if(typeof v.h === "number") $("height").value = v.h;
+      if(typeof v.w === "number") $("weight").value = v.w;
+      if(typeof v.a === "number") $("age").value = v.a;
+      if(v.sex) $("sex").value = v.sex;
+      if(v.act) $("act").value = String(v.act);
+      if(v.goal) $("goal").value = v.goal;
+      render();
+      return window.__miqyas.state();
+    },
+    state: function(){
+      var d = compute();
+      return {
+        bmi: r2(d.bmi), cls: classify(d.bmi).name,
+        bmr: r0(d.bmr), tdee: r0(d.tdee), goalCal: r0(d.goalCal),
+        lo: r1(d.lo), hi: r1(d.hi), ideal: r1(d.ideal),
+        water: r2(d.water), waterMl: r0(d.water * 1000),
+        act: d.act, male: d.male
+      };
+    }
+  };
+})();
+</script>
+</body>
+</html>
